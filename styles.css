@@ -1,0 +1,319 @@
+
+
+@font-face {
+font-family: 'CC Wild Words Italic';
+src:
+url('assets/CC.woff2') format('woff2'),
+url('assets/CC.woff') format('woff'),
+url('assets/CC.ttf') format('truetype');
+font-weight: normal;
+font-style: italic;
+font-display: swap;
+}
+
+:root {
+/* Palette Tokens (Identical to style.css) */
+--bg-primary: #080914;
+--bg-secondary: #101329;
+--dark-indigo: #1A1B3D;
+--gojo-blue: #4169E1;
+--electric-blue: #6699FF;
+--cyan-energy: #8BE9FF;
+--ice-blue: #C8E9FF;
+--text-primary: #F5F7FF;
+--text-secondary: #A4AAC5;
+--border-colour: #292E50;
+
+/* Centralized Font Family Controls Mapped to CC Wild Words Italic */
+--font-display: 'CC Wild Words Italic', sans-serif;
+--font-cinzel: 'CC Wild Words Italic', serif;
+--font-sans: 'CC Wild Words Italic', sans-serif;
+--font-mono: 'CC Wild Words Italic', monospace;
+
+/* Calibrated Wording Metrics for Italic Comic-Lettering Glyphs */
+--hero-line-height: 1.02;
+--hero-letter-spacing: 0.02em;
+--section-line-height: 1.08;
+--section-letter-spacing: 0.025em;
+--label-letter-spacing: 0.12em;
+--body-line-height: 1.82;
+--body-letter-spacing: 0.025em;
+--italic-overhang-pad: 0.14em;
+}
+
+{
+box-sizing: border-box;
+}
+
+html, body {
+background-color: var(--bg-primary);
+color: var(--text-primary);
+font-family: var(--font-sans);
+font-style: italic;
+overflow-x: hidden;
+margin: 0;
+padding: 0;
+}
+
+/* Apply CC Wild Words Italic Consistently Across All Elements & Utility Classes */
+h1, h2, h3, h4, h5, h6,
+p, span, a, button, label, dt, dd, blockquote,
+input, textarea, select {
+font-family: var(--font-sans);
+font-style: italic;
+}
+
+.font-display {
+font-family: var(--font-display) !important;
+font-style: italic;
+}
+
+.font-cinzel {
+font-family: var(--font-cinzel) !important;
+font-style: italic;
+}
+
+.font-sans {
+font-family: var(--font-sans) !important;
+font-style: italic;
+}
+
+.font-mono {
+font-family: var(--font-mono) !important;
+font-style: italic;
+letter-spacing: 0.08em !important;
+}
+
+input, textarea {
+letter-spacing: 0.03em;
+line-height: 1.6;
+}
+
+::selection {
+background-color: var(--gojo-blue);
+color: var(--text-primary);
+}
+
+/* Typography Clamp Scales & Wording Behaviour (Calibrated for CC Wild Words Italic) */
+.hero-title {
+font-family: var(--font-display);
+font-style: italic;
+font-weight: normal;
+text-transform: uppercase;
+font-size: clamp(2.85rem, 7.2vw, 6.8rem);
+line-height: var(--hero-line-height);
+letter-spacing: var(--hero-letter-spacing);
+padding-right: var(--italic-overhang-pad);
+overflow-wrap: normal;
+word-break: normal;
+}
+
+.hero-title span {
+padding-right: 0.08em;
+}
+
+.section-title {
+font-family: var(--font-display);
+font-style: italic;
+font-weight: normal;
+text-transform: uppercase;
+font-size: clamp(2rem, 4.1vw, 3.85rem);
+line-height: var(--section-line-height);
+letter-spacing: var(--section-letter-spacing);
+padding-right: 0.12em;
+}
+
+.military-label {
+font-family: var(--font-mono);
+font-style: italic;
+font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+text-transform: uppercase;
+letter-spacing: var(--label-letter-spacing);
+}
+
+.body-copy {
+font-family: var(--font-sans);
+font-style: italic;
+font-size: clamp(0.96rem, 1.08vw, 1.1rem);
+line-height: var(--body-line-height);
+letter-spacing: var(--body-letter-spacing);
+}
+
+/* Atmospheric Overlays: Six Eyes Grain & Unlimited Void Vignette */
+.noise-overlay {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 45;
+opacity: 0.028;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.void-gradient-bg {
+background-image:
+radial-gradient(circle at 18% 25%, rgba(65, 105, 225, 0.08) 0%, transparent 48%),
+radial-gradient(circle at 82% 75%, rgba(26, 27, 61, 0.35) 0%, transparent 55%);
+}
+
+.screen-vignette {
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 40;
+background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(5, 6, 14, 0.72) 100%);
+}
+
+/* Subtle Limitless Geometric Grid */
+.tactical-grid-bg {
+background-size: 64px 64px;
+background-image:
+linear-gradient(to right, rgba(41, 46, 80, 0.24) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(41, 46, 80, 0.24) 1px, transparent 1px);
+}
+
+/* Navigation Hover Underline with Electric Cyan Energy */
+.nav-link {
+position: relative;
+padding-bottom: 4px;
+transition: color 0.25s ease;
+}
+
+.nav-link::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: 0;
+width: 0%;
+height: 1.5px;
+background: linear-gradient(90deg, var(--gojo-blue), var(--cyan-energy));
+transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+width: 100%;
+}
+
+.nav-link.active {
+color: var(--ice-blue);
+}
+
+/* Gojo Hero Aura & Infinity Rings */
+.hero-avatar-glow {
+background: radial-gradient(ellipse at 55% 40%, rgba(102, 153, 255, 0.26) 0%, rgba(65, 105, 225, 0.12) 42%, transparent 72%);
+}
+
+@keyframes spinSlow {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverseSlow {
+from { transform: rotate(360deg); }
+to { transform: rotate(0deg); }
+}
+
+@keyframes pulseAura {
+0%, 100% { opacity: 0.45; transform: scale(1); }
+50% { opacity: 0.8; transform: scale(1.03); }
+}
+
+.infinity-ring-cw {
+animation: spinSlow 46s linear infinite;
+}
+
+.infinity-ring-ccw {
+animation: spinReverseSlow 60s linear infinite;
+}
+
+.blue-energy-pulse {
+animation: pulseAura 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+}
+
+::-webkit-scrollbar-track {
+background: #080914;
+}
+
+::-webkit-scrollbar-thumb {
+background: #292E50;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #4169E1;
+}
+
+/* Reveal Animations */
+.reveal-item {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Six Eyes Corner Reticles */
+.reticle-box {
+position: relative;
+}
+
+.reticle-box::before,
+.reticle-box::after {
+content: '';
+position: absolute;
+width: 11px;
+height: 11px;
+border-color: var(--cyan-energy);
+opacity: 0.65;
+pointer-events: none;
+}
+
+.reticle-box::before {
+top: -1px;
+left: -1px;
+border-top: 1.5px solid;
+border-left: 1.5px solid;
+}
+
+.reticle-box::after {
+bottom: -1px;
+right: -1px;
+border-bottom: 1.5px solid;
+border-right: 1.5px solid;
+}
+
+/* Infinity Hover Card Effect */
+.infinity-card {
+position: relative;
+transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.infinity-card:hover {
+border-color: rgba(102, 153, 255, 0.65);
+box-shadow: 0 12px 36px -14px rgba(65, 105, 225, 0.28);
+}
+
+/* Footer Social Icon Hover & Touch Feedback */
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+transform: translateY(-2px);
+box-shadow: 0 0 16px rgba(139, 233, 255, 0.22);
+outline: none;
+}
+
+.footer-social-link:active {
+transform: scale(0.96);
+}
+
+/* Vertical Japanese Visual Accent */
+.vertical-jp {
+writing-mode: vertical-rl;
+text-orientation: upright;
+}

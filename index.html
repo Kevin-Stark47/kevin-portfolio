@@ -1,65 +1,372 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARK // SANTHANA KEVIN P — Limitless Developer Archive</title>
+  <title>STARK // SANTHANA KEVIN P — Limitless Archive</title>
 
   <!-- Google Fonts: Space Grotesk, Inter, Cinzel, JetBrains Mono -->
-<!-- ... existing code ... -->
-          <!-- Main Hero Name (Stark is the actual portfolio owner) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#080914',
+            bgSecondary: '#101329',
+            bgTertiary: '#151833',
+            bgCard: '#101329',
+            bgOverlay: '#05060E',
+            darkIndigo: '#1A1B3D',
+            gojoBlue: '#4169E1',
+            electricBlue: '#6699FF',
+            cyanEnergy: '#8BE9FF',
+            iceBlue: '#C8E9FF',
+            textPrimary: '#F5F7FF',
+            textSecondary: '#A4AAC5',
+            textMuted: '#6E7599',
+            borderMuted: '#292E50',
+          },
+          fontFamily: {
+            display: ['var(--font-display)'],
+            cinzel: ['var(--font-cinzel)'],
+            sans: ['var(--font-sans)'],
+            mono: ['var(--font-mono)'],
+          },
+          maxWidth: {
+            'archive': '1440px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body class="bg-bgPrimary text-textPrimary antialiased selection:bg-gojoBlue selection:text-textPrimary">
+
+  <!-- Atmospheric Overlays -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="screen-vignette" aria-hidden="true"></div>
+  <canvas id="dust-canvas" class="fixed inset-0 pointer-events-none z-30 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-bgPrimary/80 backdrop-blur-md border-b border-borderMuted/80">
+    <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20 h-16 md:h-20 flex items-center justify-between">
+      
+      <!-- Left: Limitless Infinity Emblem + STARK -->
+      <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-9 h-9 flex items-center justify-center relative">
+          <!-- Custom Limitless / Six Eyes Emblem SVG -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="27" fill="#101329" stroke="#4169E1" stroke-width="2"/>
+            <circle cx="32" cy="32" r="21" stroke="#6699FF" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <!-- Infinity Lemniscate -->
+            <path d="M21 32C21 27.8 24.4 25 28.2 25C31.5 25 32.5 28 32 32C31.5 36 32.5 39 35.8 39C39.6 39 43 36.2 43 32C43 27.8 39.6 25 35.8 25C32.5 25 31.5 28 32 32C32.5 36 31.5 39 28.2 39C24.4 39 21 36.2 21 32Z" stroke="#8BE9FF" stroke-width="2.2"/>
+            <circle cx="32" cy="32" r="2.2" fill="#F5F7FF"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xl tracking-[0.12em] text-textPrimary">STARK</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF] inline-block"></span>
+          </div>
+          <span class="font-mono text-[10px] tracking-[0.16em] text-textMuted uppercase hidden sm:block">SANTHANA KEVIN P</span>
+        </div>
+      </a>
+
+      <!-- Center/Right Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 font-mono text-[13px] tracking-[0.1em] uppercase text-textSecondary" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">HOME</a>
+        <a href="#about" class="nav-link" data-nav="about">ABOUT</a>
+        <a href="#arsenal" class="nav-link" data-nav="arsenal">SKILLS</a>
+        <a href="#missions" class="nav-link" data-nav="missions">PROJECTS</a>
+        <a href="#interests" class="nav-link" data-nav="interests">INTERESTS</a>
+        <a href="#contact" class="nav-link" data-nav="contact">CONTACT</a>
+      </nav>
+
+      <!-- Status + Mobile Drawer Trigger -->
+      <div class="flex items-center gap-4">
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1 border border-borderMuted bg-bgSecondary/90 font-mono text-[11px] tracking-[0.12em] text-iceBlue">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy animate-pulse shadow-[0_0_8px_#8BE9FF]"></span>
+          <span>STAY GOATED, STAY HUMBLE</span>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="md:hidden p-2.5 border border-borderMuted bg-bgSecondary text-iceBlue hover:border-electricBlue transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.75" d="M4 7h16M4 12h16M10 17h10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT NAVIGATION -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-bgOverlay/85 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 w-[84vw] max-w-sm bg-bgSecondary border-l border-borderMuted z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-borderMuted">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.14em] text-cyanEnergy uppercase">PORTFOLIO // ARCHIVE</p>
+          <p class="font-display text-xl tracking-wider text-textPrimary uppercase mt-0.5">STARK</p>
+        </div>
+        <button id="mobile-close-btn" type="button" aria-label="Close Menu" class="p-2 border border-borderMuted text-textSecondary hover:text-iceBlue hover:border-electricBlue">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 px-3 py-2 bg-bgPrimary border border-borderMuted/80 font-mono text-[11px] text-textMuted flex justify-between">
+        <span>OWNER: STARK</span>
+        <span class="text-cyanEnergy">CHENNAI</span>
+      </div>
+
+      <nav class="mt-8 flex flex-col gap-2 font-mono text-[13px] tracking-[0.14em] uppercase">
+        <a href="#home" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-iceBlue">
+          <span>00 // HOME</span>
+          <span class="text-cyanEnergy">→</span>
+        </a>
+        <a href="#about" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-textSecondary">
+          <span>01 // ABOUT</span>
+          <span class="text-textMuted">→</span>
+        </a>
+        <a href="#arsenal" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-textSecondary">
+          <span>02 // SKILLS</span>
+          <span class="text-textMuted">→</span>
+        </a>
+        <a href="#missions" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-textSecondary">
+          <span>03 // PROJECTS</span>
+          <span class="text-textMuted">→</span>
+        </a>
+        <a href="#interests" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-textSecondary">
+          <span>04 // INTERESTS</span>
+          <span class="text-textMuted">→</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link flex items-center justify-between px-4 py-3.5 border border-transparent hover:border-borderMuted hover:bg-darkIndigo/60 text-textSecondary">
+          <span>05 // CONTACT</span>
+          <span class="text-textMuted">→</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-5 border-t border-borderMuted font-mono text-[11px] text-textMuted space-y-1.5">
+      <div class="flex justify-between">
+        <span>TAGLINE</span>
+        <span class="text-cyanEnergy">STAY GOATED, STAY HUMBLE</span>
+      </div>
+      <div class="flex justify-between">
+        <span>LOCATION</span>
+        <span>CHENNAI, INDIA</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION: GOJO CHARACTER VISUAL & STARK IDENTITY                  -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative min-h-[100svh] flex items-center pt-20 pb-14 overflow-hidden tactical-grid-bg void-gradient-bg border-b border-borderMuted/80">
+    
+    <!-- Layered Background Atmospheric Geometry -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-gradient-to-br from-bgPrimary via-bgSecondary/80 to-darkIndigo/45"></div>
+      <div class="absolute top-0 right-0 w-[72vw] h-[88vh] hero-avatar-glow blue-energy-pulse"></div>
+
+      <!-- Limitless Concentric Domain Circles SVG -->
+      <svg class="absolute right-[-8%] top-[6%] w-[780px] h-[780px] opacity-30 infinity-ring-cw" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="400" cy="400" r="370" stroke="#292E50" stroke-width="1"/>
+        <circle cx="400" cy="400" r="310" stroke="#4169E1" stroke-width="1" stroke-dasharray="6 8"/>
+        <circle cx="400" cy="400" r="245" stroke="#6699FF" stroke-width="0.9"/>
+        <circle cx="400" cy="400" r="180" stroke="#8BE9FF" stroke-width="0.8" stroke-dasharray="2 6"/>
+        <line x1="400" y1="20" x2="400" y2="780" stroke="#292E50" stroke-width="0.7"/>
+        <line x1="20" y1="400" x2="780" y2="400" stroke="#292E50" stroke-width="0.7"/>
+      </svg>
+
+      <!-- Left Edge Coordinate Ruler -->
+      <div class="hidden lg:flex flex-col justify-between items-center absolute left-6 top-28 bottom-20 w-5 border-r border-borderMuted/50 font-mono text-[10px] text-textMuted select-none">
+        <span>STARK</span>
+        <span>|</span>
+        <span>INF-00</span>
+        <span>|</span>
+        <span>LIMIT</span>
+        <span>|</span>
+        <span>CHENNAI</span>
+      </div>
+
+      <!-- Right Edge Vertical Japanese Typography Accent -->
+      <div class="hidden xl:flex flex-col items-center gap-4 absolute right-6 top-32 select-none opacity-60">
+        <span class="w-px h-12 bg-borderMuted"></span>
+        <span class="vertical-jp font-mono text-xs tracking-[0.35em] text-iceBlue">無下限呪術・六眼</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF]"></span>
+        <span class="w-px h-16 bg-borderMuted"></span>
+      </div>
+    </div>
+
+    <!-- Main 12-Column Asymmetrical Hero Container -->
+    <div class="relative z-10 w-full max-w-archive mx-auto px-5 md:px-10 lg:px-20">
+      <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        
+        <!-- LEFT COLUMN: Stark Identity (Cols 1-6) -->
+        <div class="col-span-4 md:col-span-6 lg:col-span-6 order-2 lg:order-1 flex flex-col justify-center">
+          
+          <!-- Top Decorative Label -->
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF] inline-block"></span>
+            <span class="military-label text-iceBlue">PORTFOLIO // SANTHANA KEVIN P</span>
+          </div>
+
+          <!-- Main Hero Name -->
           <h1 class="hero-title text-textPrimary select-none">
             <span class="block">SANTHANA</span>
             <span class="block text-transparent bg-clip-text bg-gradient-to-r from-iceBlue via-electricBlue to-gojoBlue">KEVIN P</span>
           </h1>
 
-          <!-- Codename / Alias Plate -->
+          <!-- Display Name Plate -->
           <div class="mt-4 flex flex-wrap items-center gap-4">
             <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-bgSecondary border border-gojoBlue/70 shadow-[0_0_20px_rgba(65,105,225,0.18)]">
-              <span class="font-mono text-[11px] text-textSecondary tracking-widest">ALIAS</span>
-              <span class="font-display font-bold text-xl tracking-[0.18em] text-iceBlue">[ STARK ]</span>
+              <span class="font-mono text-[11px] text-textSecondary tracking-[0.12em]">DISPLAY NAME</span>
+              <span class="font-display text-xl tracking-[0.14em] text-iceBlue">[ STARK ]</span>
             </div>
-            <span class="font-mono text-[11px] tracking-[0.18em] text-cyanEnergy uppercase">
+            <span class="font-mono text-[12px] tracking-[0.14em] text-cyanEnergy uppercase">
               STAY GOATED, STAY HUMBLE
             </span>
           </div>
 
-          <!-- Professional Title & Selected Gojo Quote -->
+          <!-- Professional Title & Tagline -->
           <div class="mt-6 pt-5 border-t border-borderMuted/80">
-            <p class="font-display font-semibold text-xl sm:text-2xl tracking-[0.1em] uppercase text-textPrimary">
+            <p class="font-display text-xl sm:text-2xl tracking-[0.08em] uppercase text-textPrimary">
               GAMER | CLAN LEADER
             </p>
-            <p class="font-cinzel text-base sm:text-lg tracking-[0.1em] text-iceBlue/95 mt-2.5 italic">
-              “Throughout Heaven and Earth, I alone am the honored one.”
+            <p class="font-cinzel text-base sm:text-lg tracking-[0.08em] text-iceBlue/95 mt-2.5">
+              “Stay Goated, Stay Humble”
             </p>
           </div>
 
           <!-- Action Buttons -->
-<!-- ... existing code ... -->
-          <!-- Micro Technical Metadata Strip -->
-          <div class="mt-10 grid grid-cols-3 gap-4 pt-4 border-t border-borderMuted/60 font-mono text-[10px] tracking-[0.15em] text-textMuted">
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#missions" class="group relative inline-flex items-center gap-3 px-6 py-3.5 bg-gojoBlue hover:bg-electricBlue text-textPrimary font-mono text-[13px] tracking-[0.14em] uppercase transition-all duration-300 border border-electricBlue shadow-[0_0_25px_rgba(65,105,225,0.35)]">
+              <span>[ VIEW PROJECTS ]</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+
+            <a href="#contact" class="inline-flex items-center gap-3 px-6 py-3.5 bg-bgSecondary/90 hover:bg-darkIndigo text-iceBlue font-mono text-[13px] tracking-[0.14em] uppercase transition-all duration-300 border border-borderMuted hover:border-cyanEnergy">
+              <span>[ CONTACT ]</span>
+            </a>
+          </div>
+
+          <!-- Verified Metadata Strip -->
+          <div class="mt-10 grid grid-cols-3 gap-4 pt-4 border-t border-borderMuted/60 font-mono text-[11px] tracking-[0.12em] text-textMuted">
             <div>
-              <span class="block text-textSecondary">OBJECTIVE</span>
+              <span class="block text-textSecondary">CAREER OBJECTIVE</span>
               <span class="text-textPrimary">WEB DEVELOPER</span>
             </div>
             <div>
-              <span class="block text-textSecondary">BASE</span>
-              <span class="text-textPrimary">CHENNAI // IN</span>
+              <span class="block text-textSecondary">LOCATION</span>
+              <span class="text-textPrimary">CHENNAI, INDIA</span>
             </div>
             <div>
-              <span class="block text-textSecondary">STATE</span>
-              <span class="text-cyanEnergy">SIX EYES // ACTIVE</span>
+              <span class="block text-textSecondary">FREELANCE</span>
+              <span class="text-cyanEnergy">NOT OPEN</span>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: IMAGE 1 — Satoru Gojo Character Visual (Visual Inspiration Only) -->
-<!-- ... existing code ... -->
+        <!-- RIGHT COLUMN: IMAGE 1 — Satoru Gojo Character Visual (Anime Visual Inspiration Only) -->
+        <div class="col-span-4 md:col-span-6 lg:col-span-6 order-1 lg:order-2 flex justify-center lg:justify-end relative">
+          <div class="relative w-full max-w-[440px] sm:max-w-[480px] lg:max-w-[560px]">
+            
+            <!-- Subtle Electric Blue Aura Behind Gojo -->
+            <div class="absolute -inset-6 rounded-full bg-gojoBlue/20 blur-3xl pointer-events-none blue-energy-pulse" aria-hidden="true"></div>
+
+            <!-- Concentric Infinity Halo Ring Behind Frame -->
+            <div class="absolute -inset-4 border border-electricBlue/25 rounded-full pointer-events-none infinity-ring-ccw hidden sm:block" aria-hidden="true"></div>
+
+            <!-- Six Eyes Corner Brackets Around Character Frame -->
+            <div class="relative reticle-box border border-borderMuted bg-bgSecondary/60 p-2 sm:p-3 shadow-[0_0_45px_rgba(65,105,225,0.2)]">
+              
+              <!-- Top Dossier Strip Clarifying Gojo as Visual Inspiration -->
+              <div class="flex items-center justify-between px-2.5 py-1.5 bg-bgOverlay/90 border-b border-borderMuted font-mono text-[11px] tracking-[0.12em] text-textSecondary">
+                <span class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy shadow-[0_0_6px_#8BE9FF]"></span>
+                  VISUAL THEME // SATORU GOJO
+                </span>
+                <span class="text-cyanEnergy">ANIME VISUAL</span>
+              </div>
+
+              <!-- IMAGE 1: Satoru Gojo Artwork -->
+              <div class="relative overflow-hidden bg-bgPrimary aspect-[3/4.35] sm:aspect-[3/4.2]">
+                <img
+                  id="hero-gojo-img"
+                  src="assets/avatar.png"
+                  alt="Satoru Gojo — Limitless Visual Theme"
+                  class="w-full h-full object-cover object-top select-none transition-transform duration-700 hover:scale-[1.02]"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x840/101329/8BE9FF?text=SATORU+GOJO+%2F%2F+VISUAL+THEME';"
+                />
+                <!-- Subtle Blue Energy Vignette Overlays -->
+                <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-bgPrimary via-transparent to-transparent opacity-80"></div>
+                <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-bgPrimary/50 via-transparent to-darkIndigo/35"></div>
+                <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-cyanEnergy/25"></div>
+
+                <!-- Overlay Watermark Bottom-Right -->
+                <div class="absolute bottom-3 right-3 px-2.5 py-1 bg-bgOverlay/85 border border-gojoBlue/60 backdrop-blur-sm flex items-center gap-2">
+                  <span class="font-mono text-[10px] tracking-[0.14em] text-iceBlue uppercase">LIMITLESS // VISUAL INSPIRATION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Indicator -->
+    <a href="#about" class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 group text-textMuted hover:text-iceBlue transition-colors">
+      <span class="font-mono text-[10px] tracking-[0.18em] uppercase">SCROLL DOWN</span>
+      <div class="w-px h-7 bg-borderMuted overflow-hidden relative">
+        <div class="w-full h-1/2 bg-cyanEnergy animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 01: ABOUT / PROFILE — STARK'S ORIGINAL PHOTOGRAPH             -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative bg-bgSecondary py-[70px] md:py-[90px] lg:py-[140px] border-b border-borderMuted/80 void-gradient-bg">
+    <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20">
+      
+      <!-- Section Header -->
+      <div class="reveal-item mb-12 lg:mb-16">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-6 h-px bg-cyanEnergy"></span>
+          <span class="military-label text-electricBlue">01 // PROFILE — ABOUT ME</span>
+        </div>
+        <h2 class="section-title text-textPrimary">ABOUT STARK.</h2>
+      </div>
+
+      <!-- Two-Column Editorial & Profile Composition -->
+      <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Left Column (5 Cols): IMAGE 2 — Stark's Original Photograph -->
+        <div class="col-span-4 md:col-span-3 lg:col-span-5 reveal-item">
+          <div class="reticle-box bg-darkIndigo/40 border border-gojoBlue/60 p-3 sm:p-4 shadow-[0_0_30px_rgba(8,9,20,0.6)]">
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-textSecondary pb-2.5 mb-2.5 border-b border-borderMuted">
+              <span>PORTFOLIO OWNER // 01-A</span>
+              <span class="text-cyanEnergy">[ STARK ]</span>
+            </div>
+
             <!-- IMAGE 2: Stark's Original Photograph -->
             <div class="relative overflow-hidden aspect-[4/4.6] bg-bgPrimary border border-borderMuted/80">
               <img
                 id="about-stark-photo"
-                src="stark.jpg"
-                alt="Santhana Kevin P (Stark) — Original Developer Photograph"
+                src="assets/kevin.png"
+                alt="Santhana Kevin P (Stark) — Portfolio Owner"
                 class="w-full h-full object-cover object-top"
                 onerror="this.onerror=null; this.src='https://placehold.co/500x580/101329/C8E9FF?text=SANTHANA+KEVIN+P+%28STARK%29';"
               />
@@ -68,79 +375,90 @@
               
               <!-- Bottom Identification Strip -->
               <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between border-t border-iceBlue/25 pt-2">
-                <span class="font-mono text-[10px] tracking-[0.18em] text-iceBlue">SANTHANA KEVIN P // STARK</span>
-                <span class="px-2 py-0.5 border border-cyanEnergy/70 bg-bgPrimary/70 text-cyanEnergy font-mono text-[9px] tracking-widest uppercase">DEVELOPER</span>
+                <span class="font-mono text-[11px] tracking-[0.14em] text-iceBlue">SANTHANA KEVIN P // STARK</span>
+                <span class="px-2 py-0.5 border border-cyanEnergy/70 bg-bgPrimary/70 text-cyanEnergy font-mono text-[10px] tracking-[0.12em] uppercase">OWNER</span>
               </div>
             </div>
 
-            <!-- Selected Gojo Quote Card -->
-<!-- ... existing code ... -->
+            <!-- Tagline Box -->
+            <blockquote class="mt-4 p-4 bg-bgPrimary/90 border-l-2 border-cyanEnergy">
+              <p class="font-cinzel text-[15px] text-iceBlue leading-relaxed">
+                “Stay Goated, Stay Humble”
+              </p>
+              <footer class="mt-2 font-mono text-[11px] tracking-[0.14em] text-textMuted uppercase">
+                — SANTHANA KEVIN P (STARK)
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Right Column (7 Cols): Verified Profile Specification Table + Exact Bio -->
+        <div class="col-span-4 md:col-span-3 lg:col-span-7 reveal-item space-y-8">
+          
           <!-- Profile Spec Grid -->
           <div class="bg-bgPrimary/85 border border-borderMuted p-5 sm:p-7 relative">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderMuted">
-              <span class="font-mono text-[11px] tracking-[0.2em] text-iceBlue uppercase">SIX EYES INTELLIGENCE RECORD</span>
-              <span class="font-mono text-[10px] tracking-[0.16em] text-textMuted">DOC-ID: INF-KEV-0412</span>
+              <span class="font-mono text-[12px] tracking-[0.15em] text-iceBlue uppercase">VERIFIED PROFILE RECORD</span>
+              <span class="font-mono text-[11px] tracking-[0.14em] text-textMuted">STARK // ARCHIVE</span>
             </div>
 
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               <div class="border-b border-borderMuted/70 pb-3">
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">NAME</dt>
-                <dd class="font-display font-bold text-xl tracking-wider text-textPrimary mt-0.5">SANTHANA KEVIN P</dd>
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">FULL NAME</dt>
+                <dd class="font-display text-xl tracking-wider text-textPrimary mt-0.5">SANTHANA KEVIN P</dd>
               </div>
 
               <div class="border-b border-borderMuted/70 pb-3">
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">ALIAS</dt>
-                <dd class="font-display font-bold text-xl tracking-wider text-iceBlue mt-0.5 flex items-center gap-2">
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">DISPLAY NAME</dt>
+                <dd class="font-display text-xl tracking-wider text-iceBlue mt-0.5 flex items-center gap-2">
                   <span>STARK</span>
                   <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF] inline-block"></span>
                 </dd>
               </div>
 
               <div class="border-b border-borderMuted/70 pb-3">
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">ROLE</dt>
-                <dd class="font-mono text-xs sm:text-sm tracking-wider text-textPrimary mt-1">GAMER | CLAN LEADER</dd>
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">TITLE</dt>
+                <dd class="font-mono text-sm tracking-wider text-textPrimary mt-1">GAMER | CLAN LEADER</dd>
               </div>
 
               <div class="border-b border-borderMuted/70 pb-3">
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">CAREER OBJECTIVE</dt>
-                <dd class="font-mono text-xs sm:text-sm tracking-wider text-textPrimary mt-1">WEB DEVELOPER</dd>
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">CAREER OBJECTIVE</dt>
+                <dd class="font-mono text-sm tracking-wider text-textPrimary mt-1">WEB DEVELOPER</dd>
               </div>
 
               <div class="border-b sm:border-b-0 border-borderMuted/70 pb-3 sm:pb-0">
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">LOCATION</dt>
-                <dd class="font-mono text-xs sm:text-sm tracking-wider text-electricBlue mt-1">CHENNAI, TAMIL NADU, INDIA</dd>
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">LOCATION</dt>
+                <dd class="font-mono text-sm tracking-wider text-electricBlue mt-1">CHENNAI, TAMIL NADU, INDIA</dd>
               </div>
 
               <div>
-                <dt class="font-mono text-[10px] tracking-[0.2em] text-textMuted uppercase">TAGLINE</dt>
-                <dd class="font-mono text-xs sm:text-sm tracking-wider text-electricBlue mt-1">STAY GOATED, STAY HUMBLE</dd>
+                <dt class="font-mono text-[11px] tracking-[0.15em] text-textMuted uppercase">EMAIL</dt>
+                <dd class="font-mono text-sm tracking-wider text-electricBlue mt-1">kevin0412it@gmail.com</dd>
               </div>
             </dl>
           </div>
 
-          <!-- Editorial Narrative -->
-          <div class="space-y-4 text-textSecondary body-copy">
-            <p class="text-textPrimary font-medium">
+          <!-- Exact About Me Introduction -->
+          <div class="bg-bgPrimary/70 border border-borderMuted p-6 sm:p-7">
+            <span class="font-mono text-[11px] tracking-[0.15em] text-cyanEnergy uppercase block mb-3">INTRODUCTION // ABOUT ME</span>
+            <p class="body-copy text-textPrimary">
               A curious mind with a little bit of chaos and a lot of ambition. Gaming, sports, and technology are some of my favourite things. I love exploring new things, experimenting, and figuring out how stuff works. Inspired by characters like Tony Stark, Jack Sparrow, and Gojo. Always chasing something new, learning along the way, and doing things my own way.
             </p>
           </div>
 
-          <!-- Personal Interests Pillars -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <!-- Verified Inspirations Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
             <div class="p-4 bg-bgPrimary border border-borderMuted hover:border-gojoBlue transition-colors">
-              <span class="font-mono text-[10px] text-cyanEnergy tracking-[0.18em]">01 // HOBBIES</span>
-              <h3 class="font-display font-bold text-lg tracking-wider text-textPrimary uppercase mt-1">GAMING, FOOTBALL &amp; SWIMMING</h3>
-              <p class="text-xs text-textSecondary mt-1 leading-relaxed">Area of Interest: Gaming.</p>
+              <span class="font-mono text-[11px] text-cyanEnergy tracking-[0.14em]">INSPIRATION // 01</span>
+              <h3 class="font-display text-lg tracking-wider text-textPrimary uppercase mt-1">TONY STARK</h3>
             </div>
             <div class="p-4 bg-bgPrimary border border-borderMuted hover:border-gojoBlue transition-colors">
-              <span class="font-mono text-[10px] text-electricBlue tracking-[0.18em]">02 // TECHNICAL INTEREST</span>
-              <h3 class="font-display font-bold text-lg tracking-wider text-textPrimary uppercase mt-1">WEB DESIGNING</h3>
-              <p class="text-xs text-textSecondary mt-1 leading-relaxed">Favourite Technology: Mobile Phone.</p>
+              <span class="font-mono text-[11px] text-electricBlue tracking-[0.14em]">INSPIRATION // 02</span>
+              <h3 class="font-display text-lg tracking-wider text-textPrimary uppercase mt-1">JACK SPARROW</h3>
             </div>
             <div class="p-4 bg-bgPrimary border border-borderMuted hover:border-gojoBlue transition-colors">
-              <span class="font-mono text-[10px] text-gojoBlue tracking-[0.18em]">03 // FUTURE GOAL</span>
-              <h3 class="font-display font-bold text-lg tracking-wider text-textPrimary uppercase mt-1">WEB DEVELOPER</h3>
-              <p class="text-xs text-textSecondary mt-1 leading-relaxed">Exploring new technologies and building web applications.</p>
+              <span class="font-mono text-[11px] text-gojoBlue tracking-[0.14em]">INSPIRATION // 03</span>
+              <h3 class="font-display text-lg tracking-wider text-textPrimary uppercase mt-1">SATORU GOJO</h3>
             </div>
           </div>
 
@@ -150,7 +468,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 02: TACTICAL ARSENAL (SKILLS)                                 -->
+  <!-- SECTION 02: TECHNICAL SKILLS (CONFIRMED SKILLS ONLY)                  -->
   <!-- ===================================================================== -->
   <section id="arsenal" class="relative bg-bgPrimary py-[70px] md:py-[90px] lg:py-[140px] border-b border-borderMuted/80 tactical-grid-bg">
     <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20">
@@ -160,99 +478,96 @@
         <div class="col-span-4 md:col-span-4 lg:col-span-7">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-6 h-px bg-cyanEnergy"></span>
-            <span class="military-label text-electricBlue">02 // TECHNICAL PROFICIENCY &amp; SIX EYES CALIBRATION</span>
+            <span class="military-label text-electricBlue">02 // CONFIRMED CAPABILITIES</span>
           </div>
-          <h2 class="section-title text-textPrimary">TACTICAL ARSENAL.</h2>
+          <h2 class="section-title text-textPrimary">TECHNICAL SKILLS.</h2>
         </div>
         <div class="col-span-4 md:col-span-2 lg:col-span-5 lg:text-right">
-          <p class="font-mono text-xs text-textSecondary leading-relaxed border-l-2 lg:border-l-0 lg:border-r-2 border-gojoBlue pl-3 lg:pl-0 lg:pr-3">
-            CONFIRMED PROGRAMMING LANGUAGES, DATABASE, DEVELOPER TOOLS, AND SOFT SKILLS.
+          <p class="font-mono text-[13px] text-textSecondary leading-relaxed border-l-2 lg:border-l-0 lg:border-r-2 border-gojoBlue pl-3 lg:pl-0 lg:pr-3">
+            PROFICIENCY LEVEL: INTERMEDIATE
           </p>
         </div>
       </div>
 
-      <!-- Asymmetrical 12-Col Bento Armory Layout -->
+      <!-- Asymmetrical 12-Col Bento Armory Layout (Confirmed Skills Only) -->
       <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-6">
         
-        <!-- Programming Languages (5 Cols) -->
+        <!-- Primary Card: Programming Languages & Proficiency Level (5 Cols) -->
         <div class="col-span-4 md:col-span-6 lg:col-span-5 bg-bgSecondary border border-borderMuted p-6 sm:p-8 reveal-item flex flex-col justify-between infinity-card">
           <div>
             <div class="flex items-center justify-between pb-3 mb-6 border-b border-borderMuted">
-              <span class="font-mono text-[11px] tracking-[0.18em] text-iceBlue uppercase">TECHNIQUE // 01 — PROGRAMMING LANGUAGES</span>
-              <span class="font-mono text-[10px] text-cyanEnergy">INTERMEDIATE</span>
+              <span class="font-mono text-[12px] tracking-[0.14em] text-iceBlue uppercase">CATEGORY // 01</span>
+              <span class="font-mono text-[11px] text-cyanEnergy">INTERMEDIATE</span>
             </div>
 
-            <div class="space-y-6">
-              <div>
-                <div class="flex justify-between font-mono text-xs mb-2">
-                  <span class="text-textPrimary">JAVA</span>
-                  <span class="text-cyanEnergy">INTERMEDIATE</span>
-                </div>
-                <div class="w-full h-1.5 bg-bgPrimary overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-gojoBlue to-cyanEnergy w-[65%]"></div>
-                </div>
+            <h3 class="font-display text-2xl tracking-wider text-textPrimary uppercase mb-5">
+              PROGRAMMING LANGUAGES
+            </h3>
+
+            <div class="space-y-4">
+              <div class="p-4 bg-bgPrimary border border-borderMuted flex items-center justify-between">
+                <span class="font-mono text-[15px] tracking-wider text-textPrimary">JAVA</span>
+                <span class="font-mono text-[12px] tracking-[0.14em] text-cyanEnergy uppercase">INTERMEDIATE</span>
               </div>
 
-              <div>
-                <div class="flex justify-between font-mono text-xs mb-2">
-                  <span class="text-textPrimary">PYTHON</span>
-                  <span class="text-cyanEnergy">INTERMEDIATE</span>
-                </div>
-                <div class="w-full h-1.5 bg-bgPrimary overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-gojoBlue to-electricBlue w-[65%]"></div>
-                </div>
+              <div class="p-4 bg-bgPrimary border border-borderMuted flex items-center justify-between">
+                <span class="font-mono text-[15px] tracking-wider text-textPrimary">PYTHON</span>
+                <span class="font-mono text-[12px] tracking-[0.14em] text-cyanEnergy uppercase">INTERMEDIATE</span>
               </div>
             </div>
           </div>
 
-          <div class="mt-8 pt-4 border-t border-borderMuted/80 flex items-center justify-between font-mono text-[10px] text-textMuted">
-            <span>PROFICIENCY LEVEL: INTERMEDIATE</span>
-            <span class="text-iceBlue">VERIFIED // INF</span>
+          <div class="mt-8 pt-4 border-t border-borderMuted/80 flex items-center justify-between font-mono text-[11px] text-textMuted">
+            <span>PROFICIENCY LEVEL</span>
+            <span class="text-iceBlue">INTERMEDIATE</span>
           </div>
         </div>
 
-        <!-- Right 7 Columns Stacked Modular Loadouts -->
+        <!-- Right 7 Columns Stacked Modular Categories -->
         <div class="col-span-4 md:col-span-6 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
           
           <!-- Database -->
-          <div class="bg-bgSecondary border border-borderMuted p-6 reveal-item infinity-card">
-            <span class="font-mono text-[10px] tracking-[0.2em] text-cyanEnergy uppercase">TECHNIQUE // 02</span>
-            <h3 class="font-display font-bold text-2xl tracking-wider text-textPrimary uppercase mt-1">DATABASE</h3>
-            <p class="text-xs text-textSecondary mt-2 leading-relaxed">
-              Relational database management and structured data storage.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">MYSQL</span>
+          <div class="bg-bgSecondary border border-borderMuted p-6 reveal-item infinity-card flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.15em] text-cyanEnergy uppercase">CATEGORY // 02</span>
+              <h3 class="font-display text-2xl tracking-wider text-textPrimary uppercase mt-1">DATABASE</h3>
+              <div class="mt-5 flex flex-wrap gap-2 font-mono text-[13px]">
+                <span class="px-3.5 py-2 bg-bgPrimary border border-gojoBlue/60 text-iceBlue">MySQL</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-3 border-t border-borderMuted/60 font-mono text-[11px] text-textMuted">
+              LEVEL: INTERMEDIATE
             </div>
           </div>
 
           <!-- Developer Tools -->
-          <div class="bg-bgSecondary border border-borderMuted p-6 reveal-item infinity-card">
-            <span class="font-mono text-[10px] tracking-[0.2em] text-cyanEnergy uppercase">TECHNIQUE // 03</span>
-            <h3 class="font-display font-bold text-2xl tracking-wider text-textPrimary uppercase mt-1">DEVELOPER TOOLS</h3>
-            <p class="text-xs text-textSecondary mt-2 leading-relaxed">
-              Primary code editing and development environment.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">VISUAL STUDIO CODE (VS CODE)</span>
+          <div class="bg-bgSecondary border border-borderMuted p-6 reveal-item infinity-card flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.15em] text-cyanEnergy uppercase">CATEGORY // 03</span>
+              <h3 class="font-display text-2xl tracking-wider text-textPrimary uppercase mt-1">DEVELOPER TOOLS</h3>
+              <div class="mt-5 flex flex-wrap gap-2 font-mono text-[13px]">
+                <span class="px-3.5 py-2 bg-bgPrimary border border-gojoBlue/60 text-iceBlue">Visual Studio Code (VS Code)</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-3 border-t border-borderMuted/60 font-mono text-[11px] text-textMuted">
+              LEVEL: INTERMEDIATE
             </div>
           </div>
 
-          <!-- Soft Skills (Spans 2 columns on sm+) -->
+          <!-- Soft Skills (Spans 2 Columns on sm+) -->
           <div class="sm:col-span-2 bg-bgSecondary border border-borderMuted p-6 reveal-item infinity-card">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[10px] tracking-[0.2em] text-cyanEnergy uppercase">TECHNIQUE // 04</span>
-              <span class="font-mono text-[10px] tracking-[0.16em] text-textMuted">PROFICIENCY: INTERMEDIATE</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="font-mono text-[11px] tracking-[0.15em] text-cyanEnergy uppercase">CATEGORY // 04</span>
+                <h3 class="font-display text-2xl tracking-wider text-textPrimary uppercase mt-1">SOFT SKILLS</h3>
+              </div>
+              <span class="font-mono text-[11px] tracking-[0.14em] text-iceBlue px-2.5 py-1 bg-bgPrimary border border-borderMuted">INTERMEDIATE</span>
             </div>
-            <h3 class="font-display font-bold text-2xl tracking-wider text-textPrimary uppercase mt-1">SOFT SKILLS</h3>
-            <p class="text-xs text-textSecondary mt-2 leading-relaxed">
-              Core interpersonal, collaborative, and analytical strengths.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">COMMUNICATION</span>
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">LEADERSHIP</span>
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">TEAMWORK</span>
-              <span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted text-iceBlue">PROBLEM SOLVING</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-[13px]">
+              <div class="px-3.5 py-2.5 bg-bgPrimary border border-borderMuted text-iceBlue text-center">Communication</div>
+              <div class="px-3.5 py-2.5 bg-bgPrimary border border-borderMuted text-iceBlue text-center">Leadership</div>
+              <div class="px-3.5 py-2.5 bg-bgPrimary border border-borderMuted text-iceBlue text-center">Teamwork</div>
+              <div class="px-3.5 py-2.5 bg-bgPrimary border border-borderMuted text-iceBlue text-center">Problem Solving</div>
             </div>
           </div>
 
@@ -262,65 +577,52 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 03: PROJECTS / MISSIONS                                       -->
+  <!-- SECTION 03: PROJECTS — EXACTLY TWO PROJECTS                           -->
   <!-- ===================================================================== -->
   <section id="missions" class="relative bg-bgSecondary py-[70px] md:py-[90px] lg:py-[140px] border-b border-borderMuted/80 void-gradient-bg">
     <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20">
       
-      <!-- Header + Interactive Filter -->
+      <!-- Header -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal-item">
         <div>
           <div class="flex items-center gap-3 mb-3">
             <span class="w-6 h-px bg-cyanEnergy"></span>
-            <span class="military-label text-electricBlue">03 // CONFIRMED PROJECT ARCHIVE</span>
+            <span class="military-label text-electricBlue">03 // VERIFIED REPOSITORIES</span>
           </div>
-          <h2 class="section-title text-textPrimary">EXPEDITION MISSIONS.</h2>
+          <h2 class="section-title text-textPrimary">PROJECTS.</h2>
         </div>
 
-        <!-- Filter Controls -->
-        <div class="flex flex-wrap gap-2 font-mono text-[11px] tracking-[0.15em] uppercase" role="tablist" aria-label="Filter Projects">
-          <button type="button" data-filter="all" class="mission-filter-btn active px-4 py-2 bg-gojoBlue text-textPrimary border border-electricBlue transition-colors">
-            ALL PROJECTS [02]
-          </button>
-          <button type="button" data-filter="ai" class="mission-filter-btn px-4 py-2 bg-bgPrimary text-textSecondary border border-borderMuted hover:border-cyanEnergy transition-colors">
-            AI / PYTHON
-          </button>
-          <button type="button" data-filter="java" class="mission-filter-btn px-4 py-2 bg-bgPrimary text-textSecondary border border-borderMuted hover:border-cyanEnergy transition-colors">
-            JAVA / MYSQL
-          </button>
+        <div class="font-mono text-[12px] tracking-[0.14em] text-iceBlue uppercase px-4 py-2 bg-bgPrimary border border-borderMuted">
+          ARCHIVE COUNT // [ 02 PROJECTS ]
         </div>
       </div>
 
-      <!-- Exactly TWO Confirmed Projects -->
-      <div id="missions-grid" class="space-y-8">
+      <!-- Exactly Two Project Cards -->
+      <div id="missions-grid" class="space-y-10">
         
-        <!-- PROJECT 01: Crop Health Triage System -->
-        <article data-category="ai" class="mission-card reveal-item infinity-card bg-bgPrimary/90 border border-gojoBlue/60 grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Visual Infinity Schematic -->
+        <!-- PROJECT 1: Crop Health Triage System -->
+        <article class="mission-card reveal-item infinity-card bg-bgPrimary/90 border border-gojoBlue/60 grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Project Preview Image -->
           <div class="lg:col-span-5 bg-bgOverlay/80 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-borderMuted flex flex-col justify-between relative overflow-hidden">
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-iceBlue">
-              <span>PROJECT 01 // 2026</span>
-              <span class="px-2 py-0.5 bg-gojoBlue/20 border border-cyanEnergy/60 text-cyanEnergy">AI &amp; MOBILE</span>
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-iceBlue mb-4">
+              <span>PROJECT // 01</span>
+              <span class="px-2 py-0.5 bg-gojoBlue/20 border border-cyanEnergy/60 text-cyanEnergy">2026</span>
             </div>
 
-            <!-- Custom Six Eyes / Infinity Concentric Blueprint SVG Graphic -->
-            <div class="my-6 py-4 flex items-center justify-center">
-              <svg viewBox="0 0 320 170" class="w-full max-w-[300px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="4" width="312" height="162" stroke="#292E50" stroke-width="1"/>
-                <circle cx="160" cy="85" r="64" stroke="#4169E1" stroke-width="1" stroke-dasharray="3 3"/>
-                <circle cx="160" cy="85" r="42" stroke="#6699FF" stroke-width="1.2"/>
-                <circle cx="160" cy="85" r="18" stroke="#8BE9FF" stroke-width="1.5"/>
-                <line x1="160" y1="12" x2="160" y2="158" stroke="#292E50" stroke-width="0.8"/>
-                <line x1="30" y1="85" x2="290" y2="85" stroke="#292E50" stroke-width="0.8"/>
-                <circle cx="192" cy="58" r="3.5" fill="#8BE9FF"/>
-                <text x="14" y="22" fill="#6699FF" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">MOBILENETV3-SMALL // FASTAPI</text>
-                <text x="14" y="156" fill="#6E7599" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1.5">TWO-STAGE CLASSIFICATION</text>
-              </svg>
+            <!-- Project 1 Preview Image from assets/ -->
+            <div class="relative overflow-hidden border border-borderMuted bg-bgPrimary aspect-[16/10]">
+              <img
+                src="assets/crop.webp"
+                alt="Crop Health Triage System — Project Preview"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                onerror="this.onerror=null; this.src='https://placehold.co/640x400/101329/8BE9FF?text=CROP+HEALTH+TRIAGE+SYSTEM';"
+              />
+              <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-cyanEnergy/20"></div>
             </div>
 
-            <div class="flex items-center justify-between font-mono text-[10px] text-textMuted pt-3 border-t border-borderMuted/80">
+            <div class="flex items-center justify-between font-mono text-[11px] text-textMuted pt-3 mt-4 border-t border-borderMuted/80">
               <span>YEAR: 2026</span>
-              <span class="text-cyanEnergy">DEEP LEARNING</span>
+              <span class="text-cyanEnergy">PYTHON // FASTAPI</span>
             </div>
           </div>
 
@@ -328,11 +630,11 @@
           <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center gap-3 mb-2">
-                <span class="font-display font-bold text-lg text-cyanEnergy tracking-widest">PROJECT 01</span>
+                <span class="font-display text-lg text-cyanEnergy tracking-wider">PROJECT 01</span>
                 <span class="text-borderMuted">/</span>
-                <span class="font-mono text-[11px] tracking-[0.16em] text-textMuted uppercase">YEAR: 2026</span>
+                <span class="font-mono text-[12px] tracking-[0.14em] text-textMuted uppercase">YEAR: 2026</span>
               </div>
-              <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-wide text-textPrimary uppercase">
+              <h3 class="font-display text-3xl sm:text-4xl tracking-wide text-textPrimary uppercase">
                 CROP HEALTH TRIAGE SYSTEM
               </h3>
               <p class="body-copy text-textSecondary mt-4">
@@ -341,49 +643,50 @@
             </div>
 
             <div class="mt-7 pt-5 border-t border-borderMuted flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap gap-2 font-mono text-[11px] text-iceBlue">
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">PYTHON</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">FASTAPI</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">MOBILENETV3-SMALL</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">ANDROID</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">DEEP LEARNING</span>
+              <div class="flex flex-wrap gap-2 font-mono text-[12px] text-iceBlue">
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">Python</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">FastAPI</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">MobileNetV3-Small</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">Android</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">Deep Learning</span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="openMissionModal('CROP HEALTH TRIAGE SYSTEM', 'PROJECT 01 // YEAR: 2026', 'An AI-powered crop disease triage system that analyzes crop leaf images using lightweight deep learning. It combines a FastAPI inference backend with Android and web applications, using a two-stage leaf and disease classification pipeline with MobileNetV3-Small, prediction confidence, and disease information.', ['Python', 'FastAPI', 'MobileNetV3-Small', 'Android', 'Deep Learning'], 'https://github.com/Siva-kumar-r16/Crop-health-triage')" class="inline-flex items-center gap-2 px-3.5 py-2 bg-bgSecondary border border-borderMuted hover:border-cyanEnergy font-mono text-xs tracking-[0.14em] uppercase text-iceBlue transition-colors">
-                  <span>[ OVERVIEW ]</span>
-                </button>
-                <a href="https://github.com/Siva-kumar-r16/Crop-health-triage" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-gojoBlue hover:bg-electricBlue border border-electricBlue font-mono text-xs tracking-[0.14em] uppercase text-textPrimary transition-colors">
-                  <span>[ GITHUB ]</span>
-                  <span>↗</span>
-                </a>
-              </div>
+              <a
+                href="https://github.com/Siva-kumar-r16/Crop-health-triage"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-gojoBlue hover:bg-electricBlue text-textPrimary font-mono text-[13px] tracking-[0.14em] uppercase transition-colors border border-electricBlue"
+              >
+                <span>[ GITHUB REPOSITORY ]</span>
+                <span>↗</span>
+              </a>
             </div>
           </div>
         </article>
 
-        <!-- PROJECT 02: Restaurant Management System -->
-        <article data-category="java" class="mission-card reveal-item infinity-card bg-bgPrimary/90 border border-gojoBlue/60 grid grid-cols-1 lg:grid-cols-12">
+        <!-- PROJECT 2: Restaurant Management System (With Updated Local Asset Image) -->
+        <article class="mission-card reveal-item infinity-card bg-bgPrimary/90 border border-gojoBlue/60 grid grid-cols-1 lg:grid-cols-12">
           <!-- Left Project Preview Image -->
           <div class="lg:col-span-5 bg-bgOverlay/80 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-borderMuted flex flex-col justify-between relative overflow-hidden">
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-iceBlue mb-4">
-              <span>PROJECT 02 // 2026</span>
-              <span class="px-2 py-0.5 bg-gojoBlue/20 border border-cyanEnergy/60 text-cyanEnergy">JAVA &amp; MYSQL</span>
+            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-iceBlue mb-4">
+              <span>PROJECT // 02</span>
+              <span class="px-2 py-0.5 bg-gojoBlue/20 border border-cyanEnergy/60 text-cyanEnergy">2026</span>
             </div>
 
-            <div class="relative overflow-hidden border border-borderMuted bg-bgSecondary aspect-video">
+            <!-- Updated Project Preview Image from assets/ -->
+            <div class="relative overflow-hidden border border-borderMuted bg-bgPrimary aspect-[16/10]">
               <img
-                src="https://sivakumars-portfolio.netlify.app/images/project-restaurant.jpg"
-                alt="Restaurant Management System Preview"
+                src="assets/project-restaurant.jpg"
+                alt="Restaurant Management System — Project Preview"
                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                onerror="this.onerror=null; this.src='https://placehold.co/640x360/101329/8BE9FF?text=RESTAURANT+MANAGEMENT+SYSTEM';"
+                onerror="this.onerror=null; this.src='https://placehold.co/640x400/101329/8BE9FF?text=RESTAURANT+MANAGEMENT+SYSTEM';"
               />
-              <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-electricBlue/25"></div>
+              <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-cyanEnergy/20"></div>
             </div>
 
-            <div class="flex items-center justify-between font-mono text-[10px] text-textMuted pt-3 mt-4 border-t border-borderMuted/80">
+            <div class="flex items-center justify-between font-mono text-[11px] text-textMuted pt-3 mt-4 border-t border-borderMuted/80">
               <span>YEAR: 2026</span>
-              <span class="text-cyanEnergy">OOP ARCHITECTURE</span>
+              <span class="text-cyanEnergy">JAVA // MYSQL</span>
             </div>
           </div>
 
@@ -391,11 +694,11 @@
           <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center gap-3 mb-2">
-                <span class="font-display font-bold text-lg text-cyanEnergy tracking-widest">PROJECT 02</span>
+                <span class="font-display text-lg text-cyanEnergy tracking-wider">PROJECT 02</span>
                 <span class="text-borderMuted">/</span>
-                <span class="font-mono text-[11px] tracking-[0.16em] text-textMuted uppercase">YEAR: 2026</span>
+                <span class="font-mono text-[12px] tracking-[0.14em] text-textMuted uppercase">YEAR: 2026</span>
               </div>
-              <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-wide text-textPrimary uppercase">
+              <h3 class="font-display text-3xl sm:text-4xl tracking-wide text-textPrimary uppercase">
                 RESTAURANT MANAGEMENT SYSTEM
               </h3>
               <p class="body-copy text-textSecondary mt-4">
@@ -404,178 +707,153 @@
             </div>
 
             <div class="mt-7 pt-5 border-t border-borderMuted flex flex-wrap items-center justify-between gap-4">
-              <div class="flex flex-wrap gap-2 font-mono text-[11px] text-iceBlue">
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">JAVA</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">JAVA SWING GUI</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">MYSQL</span>
+              <div class="flex flex-wrap gap-2 font-mono text-[12px] text-iceBlue">
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">Java</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">Java Swing GUI</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">MySQL</span>
                 <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">JDBC</span>
-                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">OOP ARCHITECTURE</span>
+                <span class="px-2.5 py-1 bg-bgSecondary border border-borderMuted">OOP Architecture</span>
               </div>
 
-              <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="openMissionModal('RESTAURANT MANAGEMENT SYSTEM', 'PROJECT 02 // YEAR: 2026', 'An enterprise-ready point-of-sale and management application built entirely in Java. It features a dual-interface system (secure administrative backend and intuitive customer front-end). The architecture relies on robust Object-Oriented principles, secure MySQL database connection pooling via JDBC, strict input validation, and exception handling for secure transactional workflows.', ['Java', 'Java Swing GUI', 'MySQL', 'JDBC', 'OOP Architecture'], 'https://github.com/Siva-kumar-r16/restaurant-management-timeless')" class="inline-flex items-center gap-2 px-3.5 py-2 bg-bgSecondary border border-borderMuted hover:border-cyanEnergy font-mono text-xs tracking-[0.14em] uppercase text-iceBlue transition-colors">
-                  <span>[ OVERVIEW ]</span>
-                </button>
-                <a href="https://github.com/Siva-kumar-r16/restaurant-management-timeless" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-gojoBlue hover:bg-electricBlue border border-electricBlue font-mono text-xs tracking-[0.14em] uppercase text-textPrimary transition-colors">
-                  <span>[ GITHUB ]</span>
-                  <span>↗</span>
-                </a>
-              </div>
+              <a
+                href="https://github.com/Siva-kumar-r16/restaurant-management-timeless"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-gojoBlue hover:bg-electricBlue text-textPrimary font-mono text-[13px] tracking-[0.14em] uppercase transition-colors border border-electricBlue"
+              >
+                <span>[ GITHUB REPOSITORY ]</span>
+                <span>↗</span>
+              </a>
             </div>
           </div>
         </article>
-
-        <!-- Subtle Gojo Quote Strip at Base of Missions -->
-        <div class="reveal-item pt-4 text-center">
-          <p class="font-cinzel text-sm sm:text-base tracking-[0.12em] text-textSecondary italic">
-            “The only thing granted equally to all is an unfair reality.”
-          </p>
-        </div>
 
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SECTION 04: PERSONAL INTERESTS & PROFILES (RECORDS)                   -->
+  <!-- SECTION 04: PERSONAL INTERESTS & CODING PROFILES                      -->
   <!-- ===================================================================== -->
-  <section id="records" class="relative bg-bgPrimary py-[70px] md:py-[90px] lg:py-[140px] border-b border-borderMuted/80 tactical-grid-bg">
+  <section id="interests" class="relative bg-bgPrimary py-[70px] md:py-[90px] lg:py-[140px] border-b border-borderMuted/80 tactical-grid-bg">
     <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20">
       
       <div class="reveal-item mb-14">
         <div class="flex items-center gap-3 mb-3">
           <span class="w-6 h-px bg-cyanEnergy"></span>
-          <span class="military-label text-electricBlue">04 // INTERESTS &amp; CODING PROFILES</span>
+          <span class="military-label text-electricBlue">04 // PERSONAL INTERESTS &amp; PROFILES</span>
         </div>
-        <h2 class="section-title text-textPrimary">ARCHIVE RECORDS.</h2>
+        <h2 class="section-title text-textPrimary">INTERESTS &amp; PROFILES.</h2>
       </div>
 
       <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-8 lg:gap-12">
         
-        <!-- Left 7 Cols: Personal Interests & Future Career Goal -->
-        <div class="col-span-4 md:col-span-6 lg:col-span-7 space-y-6 relative before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-borderMuted reveal-item">
+        <!-- Left 7 Cols: Personal Interests Grid -->
+        <div class="col-span-4 md:col-span-6 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-item">
           
-          <!-- Record 01: Hobbies & Areas of Interest -->
-          <div class="relative pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 bg-bgSecondary border border-cyanEnergy flex items-center justify-center shadow-[0_0_12px_rgba(139,233,255,0.3)]">
-              <span class="w-2 h-2 rounded-full bg-cyanEnergy"></span>
-            </span>
-            <div class="bg-bgSecondary border border-gojoBlue/60 p-6 infinity-card">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em]">
-                <span class="text-iceBlue">01 // PERSONAL HOBBIES</span>
-                <span class="text-cyanEnergy">AREA OF INTEREST: GAMING</span>
-              </div>
-              <h3 class="font-display font-bold text-2xl text-textPrimary uppercase tracking-wide mt-2">
-                GAMING • FOOTBALL • SWIMMING
-              </h3>
-              <p class="body-copy text-textSecondary mt-3">
-                Active gamer and clan leader with a strong passion for competitive gaming, football, and swimming.
-              </p>
+          <!-- Hobbies -->
+          <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-cyanEnergy uppercase">01 // HOBBIES</span>
+            <h3 class="font-display text-2xl text-textPrimary uppercase tracking-wide mt-1">
+              PERSONAL HOBBIES
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[13px]">
+              <span class="px-3 py-1.5 bg-bgPrimary border border-borderMuted text-iceBlue">Gaming</span>
+              <span class="px-3 py-1.5 bg-bgPrimary border border-borderMuted text-iceBlue">Football</span>
+              <span class="px-3 py-1.5 bg-bgPrimary border border-borderMuted text-iceBlue">Swimming</span>
             </div>
           </div>
 
-          <!-- Record 02: Technical Interests & Favourite Technology -->
-          <div class="relative pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 bg-bgSecondary border border-electricBlue flex items-center justify-center">
-              <span class="w-2 h-2 rounded-full bg-electricBlue"></span>
-            </span>
-            <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em]">
-                <span class="text-electricBlue">02 // TECHNICAL INTERESTS</span>
-                <span class="text-textMuted">FAVOURITE TECH: MOBILE PHONE</span>
-              </div>
-              <h3 class="font-display font-bold text-2xl text-textPrimary uppercase tracking-wide mt-2">
-                WEB DESIGNING
-              </h3>
-              <p class="body-copy text-textSecondary mt-3">
-                Exploring web designing, experimenting with how interfaces work, and staying engaged with mobile technology.
-              </p>
+          <!-- Areas of Interest -->
+          <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase">02 // FOCUS</span>
+            <h3 class="font-display text-2xl text-textPrimary uppercase tracking-wide mt-1">
+              AREAS OF INTEREST
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[13px]">
+              <span class="px-3 py-1.5 bg-bgPrimary border border-borderMuted text-iceBlue">Gaming</span>
             </div>
           </div>
 
-          <!-- Record 03: Future Career Goal -->
-          <div class="relative pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 bg-bgSecondary border border-gojoBlue flex items-center justify-center">
-              <span class="w-2 h-2 rounded-full bg-gojoBlue"></span>
-            </span>
-            <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em]">
-                <span class="text-electricBlue">03 // FUTURE CAREER GOAL</span>
-                <span class="text-cyanEnergy">OBJECTIVE</span>
+          <!-- Technical Interests -->
+          <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-cyanEnergy uppercase">03 // TECHNICAL</span>
+            <h3 class="font-display text-2xl text-textPrimary uppercase tracking-wide mt-1">
+              TECHNICAL INTERESTS
+            </h3>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-[13px]">
+              <span class="px-3 py-1.5 bg-bgPrimary border border-borderMuted text-iceBlue">Web Designing</span>
+            </div>
+          </div>
+
+          <!-- Favourite Technology & Career Goal -->
+          <div class="bg-bgSecondary border border-borderMuted p-6 infinity-card">
+            <span class="font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase">04 // TECH &amp; GOAL</span>
+            <h3 class="font-display text-2xl text-textPrimary uppercase tracking-wide mt-1">
+              FAVOURITE TECH &amp; GOAL
+            </h3>
+            <div class="mt-4 space-y-2.5 font-mono text-[13px]">
+              <div class="p-2.5 bg-bgPrimary border border-borderMuted flex justify-between">
+                <span class="text-textMuted">FAVOURITE TECH</span>
+                <span class="text-iceBlue">Mobile Phone</span>
               </div>
-              <h3 class="font-display font-bold text-2xl text-textPrimary uppercase tracking-wide mt-2">
-                WEB DEVELOPER
-              </h3>
-              <p class="body-copy text-textSecondary mt-3">
-                Focused on continuous learning and building practical applications toward a career in Web Development.
-              </p>
+              <div class="p-2.5 bg-bgPrimary border border-borderMuted flex justify-between">
+                <span class="text-textMuted">CAREER GOAL</span>
+                <span class="text-cyanEnergy">Web Developer</span>
+              </div>
             </div>
           </div>
 
         </div>
 
-        <!-- Right 5 Cols: Verified Coding & Social Profiles -->
-        <div class="col-span-4 md:col-span-6 lg:col-span-5 reveal-item space-y-6">
+        <!-- Right 5 Cols: Verified Social & Coding Profiles -->
+        <div class="col-span-4 md:col-span-6 lg:col-span-5 reveal-item">
           <div class="reticle-box bg-bgSecondary border border-borderMuted p-6 sm:p-8">
-            <div class="flex items-center justify-between pb-3 mb-5 border-b border-borderMuted font-mono text-[11px] tracking-[0.18em]">
-              <span class="text-iceBlue">VERIFIED NETWORKS</span>
-              <span class="text-textMuted">LOG-04</span>
+            <div class="flex items-center justify-between pb-3 mb-5 border-b border-borderMuted font-mono text-[12px] tracking-[0.14em]">
+              <span class="text-iceBlue">VERIFIED PROFILES</span>
+              <span class="text-cyanEnergy">05 LINKS</span>
             </div>
 
-            <ul class="space-y-3.5">
-              <li>
-                <a href="https://github.com/Kevin-Stark47" target="_blank" rel="noopener noreferrer" class="block p-4 bg-bgPrimary border-l-2 border-cyanEnergy hover:bg-darkIndigo/50 transition-colors">
-                  <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] tracking-[0.18em] text-cyanEnergy uppercase">PLATFORM // 01</span>
-                    <span class="font-mono text-xs text-cyanEnergy">↗</span>
-                  </div>
-                  <h4 class="font-display font-bold text-xl text-textPrimary uppercase mt-0.5">GITHUB</h4>
-                  <p class="font-mono text-xs text-textSecondary mt-1">github.com/Kevin-Stark47</p>
-                </a>
-              </li>
+            <div class="space-y-3 font-mono text-[13px]">
+              <a href="https://github.com/Kevin-Stark47" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-cyanEnergy flex items-center justify-between transition-colors">
+                <div>
+                  <span class="block text-[11px] text-cyanEnergy tracking-[0.14em]">GITHUB</span>
+                  <span class="text-textPrimary mt-0.5 block">github.com/Kevin-Stark47</span>
+                </div>
+                <span class="text-cyanEnergy">↗</span>
+              </a>
 
-              <li>
-                <a href="https://www.linkedin.com/in/santhana-kevin-p-18623532b/" target="_blank" rel="noopener noreferrer" class="block p-4 bg-bgPrimary border-l-2 border-electricBlue hover:bg-darkIndigo/50 transition-colors">
-                  <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] tracking-[0.18em] text-electricBlue uppercase">PLATFORM // 02</span>
-                    <span class="font-mono text-xs text-electricBlue">↗</span>
-                  </div>
-                  <h4 class="font-display font-bold text-xl text-textPrimary uppercase mt-0.5">LINKEDIN</h4>
-                  <p class="font-mono text-xs text-textSecondary mt-1">linkedin.com/in/santhana-kevin-p-18623532b</p>
-                </a>
-              </li>
+              <a href="https://www.linkedin.com/in/santhana-kevin-p-18623532b/" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-cyanEnergy flex items-center justify-between transition-colors">
+                <div>
+                  <span class="block text-[11px] text-electricBlue tracking-[0.14em]">LINKEDIN</span>
+                  <span class="text-textPrimary mt-0.5 block">santhana-kevin-p-18623532b</span>
+                </div>
+                <span class="text-cyanEnergy">↗</span>
+              </a>
 
-              <li>
-                <a href="https://leetcode.com/u/Kevin_04/" target="_blank" rel="noopener noreferrer" class="block p-4 bg-bgPrimary border-l-2 border-gojoBlue hover:bg-darkIndigo/50 transition-colors">
-                  <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] tracking-[0.18em] text-gojoBlue uppercase">PLATFORM // 03</span>
-                    <span class="font-mono text-xs text-iceBlue">↗</span>
-                  </div>
-                  <h4 class="font-display font-bold text-xl text-textPrimary uppercase mt-0.5">LEETCODE</h4>
-                  <p class="font-mono text-xs text-textSecondary mt-1">leetcode.com/u/Kevin_04</p>
-                </a>
-              </li>
+              <a href="https://www.instagram.com/_stark.__.47/" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-cyanEnergy flex items-center justify-between transition-colors">
+                <div>
+                  <span class="block text-[11px] text-cyanEnergy tracking-[0.14em]">INSTAGRAM</span>
+                  <span class="text-textPrimary mt-0.5 block">instagram.com/_stark.__.47</span>
+                </div>
+                <span class="text-cyanEnergy">↗</span>
+              </a>
 
-              <li>
-                <a href="https://www.hackerrank.com/profile/kevin0412it" target="_blank" rel="noopener noreferrer" class="block p-4 bg-bgPrimary border-l-2 border-iceBlue hover:bg-darkIndigo/50 transition-colors">
-                  <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] tracking-[0.18em] text-iceBlue uppercase">PLATFORM // 04</span>
-                    <span class="font-mono text-xs text-iceBlue">↗</span>
-                  </div>
-                  <h4 class="font-display font-bold text-xl text-textPrimary uppercase mt-0.5">HACKERRANK</h4>
-                  <p class="font-mono text-xs text-textSecondary mt-1">hackerrank.com/profile/kevin0412it</p>
-                </a>
-              </li>
-            </ul>
+              <a href="https://leetcode.com/u/Kevin_04/" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-cyanEnergy flex items-center justify-between transition-colors">
+                <div>
+                  <span class="block text-[11px] text-cyanEnergy tracking-[0.14em]">LEETCODE</span>
+                  <span class="text-textPrimary mt-0.5 block">leetcode.com/u/Kevin_04</span>
+                </div>
+                <span class="text-cyanEnergy">↗</span>
+              </a>
 
-            <!-- Selected Gojo Quote Banner -->
-            <div class="mt-6 pt-5 border-t border-borderMuted text-center">
-              <p class="font-cinzel text-xs sm:text-sm tracking-[0.14em] text-iceBlue italic">
-                “Love is the most twisted curse of all.”
-              </p>
-              <p class="font-mono text-[10px] tracking-[0.18em] text-textMuted mt-1.5 uppercase">
-                LIMITLESS // UNREACHABLE FOCUS
-              </p>
+              <a href="https://www.hackerrank.com/profile/kevin0412it" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-cyanEnergy flex items-center justify-between transition-colors">
+                <div>
+                  <span class="block text-[11px] text-electricBlue tracking-[0.14em]">HACKERRANK</span>
+                  <span class="text-textPrimary mt-0.5 block">hackerrank.com/profile/kevin0412it</span>
+                </div>
+                <span class="text-cyanEnergy">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -592,144 +870,135 @@
       
       <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         
-        <!-- Left 5 Cols: Signal Coordinates & Direct Channels -->
+        <!-- Left 5 Cols: Verified Contact Information -->
         <div class="col-span-4 md:col-span-6 lg:col-span-5 reveal-item">
           <div class="flex items-center gap-3 mb-3">
             <span class="w-6 h-px bg-cyanEnergy"></span>
-            <span class="military-label text-electricBlue">05 // LIMITLESS TRANSMISSION CHANNEL</span>
+            <span class="military-label text-electricBlue">05 // DIRECT CHANNEL</span>
           </div>
-          <h2 class="section-title text-textPrimary">ESTABLISH CONTACT.</h2>
+          <h2 class="section-title text-textPrimary">GET IN TOUCH.</h2>
           <p class="body-copy text-textSecondary mt-5">
-            Preferred Contact Method: Email. Currently based in Chennai, Tamil Nadu, India. Not open to freelance work.
+            Preferred Contact Method: Email. Reach out directly at the address below or dispatch a message via the terminal.
           </p>
 
-          <!-- Direct Intelligence Channels -->
-          <div class="mt-8 space-y-3 font-mono text-xs">
+          <!-- Direct Contact Cards -->
+          <div class="mt-8 space-y-3 font-mono text-[13px]">
             <div class="p-4 bg-bgPrimary border border-borderMuted hover:border-gojoBlue transition-colors flex items-center justify-between gap-3">
-              <div>
-                <span class="block text-[10px] text-textMuted tracking-[0.18em]">PREFERRED CONTACT // EMAIL</span>
-                <a href="mailto:kevin0412it@gmail.com" id="email-text" class="text-iceBlue hover:underline mt-0.5 block">kevin0412it@gmail.com</a>
+              <div class="min-w-0">
+                <span class="block text-[11px] text-textMuted tracking-[0.14em]">PREFERRED CONTACT // EMAIL</span>
+                <a
+                  href="mailto:kevin0412it@gmail.com"
+                  id="email-text"
+                  aria-label="Send an email to kevin0412it@gmail.com"
+                  class="text-iceBlue hover:text-cyanEnergy hover:underline mt-0.5 inline-flex items-center gap-1.5 break-all transition-colors"
+                >
+                  <span>kevin0412it@gmail.com</span>
+                </a>
               </div>
-              <button type="button" onclick="copyEmail()" class="px-3 py-1.5 bg-bgSecondary border border-gojoBlue hover:border-cyanEnergy text-[10px] tracking-[0.16em] text-iceBlue uppercase transition-colors">
-                COPY
+              <button
+                type="button"
+                id="copy-email-btn"
+                onclick="copyEmail()"
+                aria-label="Copy email address kevin0412it@gmail.com"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 bg-bgSecondary border border-gojoBlue hover:border-cyanEnergy active:scale-95 text-[11px] tracking-[0.14em] text-iceBlue uppercase transition-all"
+              >
+                <svg class="w-3.5 h-3.5 text-cyanEnergy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1" stroke-width="1.8"></rect>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke-width="1.8"></path>
+                </svg>
+                <span id="copy-btn-label">COPY</span>
               </button>
             </div>
 
-            <div class="p-4 bg-bgPrimary border border-borderMuted flex items-center justify-between gap-3">
+            <div class="p-4 bg-bgPrimary border border-borderMuted flex items-center justify-between">
               <div>
-                <span class="block text-[10px] text-textMuted tracking-[0.18em]">DISPLAY LOCATION &amp; STATUS</span>
-                <span class="text-textPrimary mt-0.5 block">Chennai • Not open to freelance work</span>
+                <span class="block text-[11px] text-textMuted tracking-[0.14em]">LOCATION</span>
+                <span class="text-textPrimary mt-0.5 block">Chennai, Tamil Nadu, India</span>
               </div>
-              <span class="text-cyanEnergy text-[10px] tracking-widest">INFO</span>
+              <span class="text-electricBlue">IN</span>
             </div>
 
-            <a href="https://github.com/Kevin-Stark47" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-electricBlue flex items-center justify-between transition-colors">
+            <div class="p-4 bg-bgPrimary border border-borderMuted flex items-center justify-between">
               <div>
-                <span class="block text-[10px] text-textMuted tracking-[0.18em]">CODE REPOSITORY // GITHUB</span>
-                <span class="text-textPrimary mt-0.5 block">github.com/Kevin-Stark47</span>
+                <span class="block text-[11px] text-textMuted tracking-[0.14em]">FREELANCE AVAILABILITY</span>
+                <span class="text-textPrimary mt-0.5 block">Not open to freelance work</span>
               </div>
-              <span class="text-cyanEnergy">↗</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/santhana-kevin-p-18623532b/" target="_blank" rel="noopener noreferrer" class="p-4 bg-bgPrimary border border-borderMuted hover:border-electricBlue flex items-center justify-between transition-colors">
-              <div>
-                <span class="block text-[10px] text-textMuted tracking-[0.18em]">PROFESSIONAL NETWORK // LINKEDIN</span>
-                <span class="text-textPrimary mt-0.5 block">linkedin.com/in/santhana-kevin-p-18623532b</span>
-              </div>
-              <span class="text-cyanEnergy">↗</span>
-            </a>
-
-            <div class="grid grid-cols-2 gap-3">
-              <a href="https://leetcode.com/u/Kevin_04/" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-bgPrimary border border-borderMuted hover:border-electricBlue flex items-center justify-between transition-colors">
-                <div>
-                  <span class="block text-[10px] text-textMuted tracking-[0.16em]">LEETCODE</span>
-                  <span class="text-textPrimary mt-0.5 block">Kevin_04</span>
-                </div>
-                <span class="text-cyanEnergy">↗</span>
-              </a>
-
-              <a href="https://www.hackerrank.com/profile/kevin0412it" target="_blank" rel="noopener noreferrer" class="p-3.5 bg-bgPrimary border border-borderMuted hover:border-electricBlue flex items-center justify-between transition-colors">
-                <div>
-                  <span class="block text-[10px] text-textMuted tracking-[0.16em]">HACKERRANK</span>
-                  <span class="text-textPrimary mt-0.5 block">kevin0412it</span>
-                </div>
-                <span class="text-cyanEnergy">↗</span>
-              </a>
+              <span class="text-textMuted">CLOSED</span>
             </div>
           </div>
         </div>
 
-        <!-- Right 7 Cols: Encrypted Transmission Terminal Form -->
+        <!-- Right 7 Cols: Contact Form (Opens Mail Client to kevin0412it@gmail.com) -->
         <div class="col-span-4 md:col-span-6 lg:col-span-7 reveal-item">
           <form id="transmission-form" class="reticle-box bg-bgPrimary/95 border border-gojoBlue/70 p-6 sm:p-8 lg:p-10 space-y-5 shadow-[0_0_35px_rgba(65,105,225,0.12)]">
-            <div class="flex items-center justify-between pb-3 border-b border-borderMuted font-mono text-[10px] tracking-[0.2em]">
-              <span class="text-iceBlue">EMAIL DISPATCH // kevin0412it@gmail.com</span>
+            <div class="flex items-center justify-between pb-3 border-b border-borderMuted font-mono text-[11px] tracking-[0.14em]">
+              <span class="text-iceBlue">EMAIL DISPATCH TERMINAL</span>
               <span class="flex items-center gap-2 text-cyanEnergy">
                 <span class="w-1.5 h-1.5 rounded-full bg-cyanEnergy animate-pulse shadow-[0_0_6px_#8BE9FF]"></span>
-                CURSED ENERGY: ACTIVE
+                RECIPIENT: kevin0412it@gmail.com
               </span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="sender-name" class="block font-mono text-[10px] tracking-[0.18em] text-electricBlue uppercase mb-2">
-                  SENDER IDENTITY // NAME *
+                <label for="sender-name" class="block font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase mb-2">
+                  YOUR NAME *
                 </label>
                 <input
                   id="sender-name"
                   type="text"
                   required
                   placeholder="Enter your name"
-                  class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-sm text-textPrimary placeholder-textMuted/60 font-sans"
+                  class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-[15px] text-textPrimary placeholder-textMuted/60 font-sans"
                 />
               </div>
 
               <div>
-                <label for="sender-email" class="block font-mono text-[10px] tracking-[0.18em] text-electricBlue uppercase mb-2">
-                  RETURN FREQUENCY // EMAIL *
+                <label for="sender-email" class="block font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase mb-2">
+                  YOUR EMAIL *
                 </label>
                 <input
                   id="sender-email"
                   type="email"
                   required
-                  placeholder="Enter your email"
-                  class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-sm text-textPrimary placeholder-textMuted/60 font-sans"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-[15px] text-textPrimary placeholder-textMuted/60 font-sans"
                 />
               </div>
             </div>
 
             <div>
-              <label for="mission-subject" class="block font-mono text-[10px] tracking-[0.18em] text-electricBlue uppercase mb-2">
+              <label for="mission-subject" class="block font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase mb-2">
                 SUBJECT *
               </label>
               <input
                 id="mission-subject"
                 type="text"
                 required
-                placeholder="Enter subject"
-                class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-sm text-textPrimary placeholder-textMuted/60 font-sans"
+                placeholder="Enter message subject"
+                class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-[15px] text-textPrimary placeholder-textMuted/60 font-sans"
               />
             </div>
 
             <div>
-              <label for="mission-message" class="block font-mono text-[10px] tracking-[0.18em] text-electricBlue uppercase mb-2">
+              <label for="mission-message" class="block font-mono text-[11px] tracking-[0.14em] text-electricBlue uppercase mb-2">
                 MESSAGE *
               </label>
               <textarea
                 id="mission-message"
                 rows="4"
                 required
-                placeholder="Enter your message..."
-                class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-sm text-textPrimary placeholder-textMuted/60 font-sans resize-y"
+                placeholder="Write your message..."
+                class="w-full px-4 py-3 bg-bgSecondary border border-borderMuted focus:border-cyanEnergy focus:outline-none text-[15px] text-textPrimary placeholder-textMuted/60 font-sans resize-y"
               ></textarea>
             </div>
 
             <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <span class="font-mono text-[10px] tracking-[0.16em] text-textMuted">
-                OPENS EMAIL CLIENT TO kevin0412it@gmail.com
+              <span class="font-mono text-[11px] tracking-[0.14em] text-textMuted">
+                PREFERRED METHOD: EMAIL
               </span>
-              <button type="submit" class="px-7 py-3.5 bg-gojoBlue hover:bg-electricBlue text-textPrimary font-mono text-xs tracking-[0.18em] uppercase transition-all border border-electricBlue shadow-[0_0_20px_rgba(65,105,225,0.3)]">
-                [ COMPOSE EMAIL ]
+              <button type="submit" class="px-7 py-3.5 bg-gojoBlue hover:bg-electricBlue text-textPrimary font-mono text-[13px] tracking-[0.14em] uppercase transition-all border border-electricBlue shadow-[0_0_20px_rgba(65,105,225,0.3)]">
+                [ SEND VIA EMAIL ]
               </button>
             </div>
           </form>
@@ -740,101 +1009,128 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER: LIMITLESS ARCHIVE COLOPHON                                    -->
+  <!-- FOOTER: SOCIAL LINKS & EXACT COPYRIGHT ATTRIBUTION                    -->
   <!-- ===================================================================== -->
-  <footer class="bg-bgOverlay border-t border-borderMuted py-10">
-    <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF]"></span>
-        <span class="font-display font-bold text-lg tracking-[0.18em] text-iceBlue uppercase">
-          STARK // SANTHANA KEVIN P
-        </span>
+  <footer class="bg-bgOverlay border-t border-borderMuted py-12">
+    <div class="max-w-archive mx-auto px-5 md:px-10 lg:px-20 flex flex-col items-center gap-7">
+      
+      <!-- Top Row: Archive Brand & Return to Top -->
+      <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-borderMuted/60">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-cyanEnergy shadow-[0_0_8px_#8BE9FF]"></span>
+          <span class="font-display text-lg tracking-[0.14em] text-iceBlue uppercase">
+            STARK // SANTHANA KEVIN P
+          </span>
+        </div>
+
+        <a href="#home" class="font-mono text-[12px] tracking-[0.14em] text-cyanEnergy hover:text-iceBlue uppercase transition-colors">
+          [ RETURN TO TOP ↑ ]
+        </a>
       </div>
 
-      <p class="font-cinzel text-xs tracking-[0.14em] text-textSecondary text-center italic">
-        “When you die, you'll be alone.” — Stay Goated, Stay Humble // Chennai, Tamil Nadu, India
-      </p>
+      <!-- Social Media Icons Row (All Existing Verified Developer & Social Profiles) -->
+      <nav aria-label="Social Media and Developer Profiles" class="flex flex-wrap items-center justify-center gap-4">
+        <!-- GitHub -->
+        <a
+          href="https://github.com/Kevin-Stark47"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub Profile"
+          title="GitHub"
+          class="footer-social-link w-11 h-11 flex items-center justify-center bg-bgSecondary border border-borderMuted text-iceBlue hover:text-cyanEnergy hover:border-cyanEnergy transition-all duration-200"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
 
-      <a href="#home" class="font-mono text-[11px] tracking-[0.18em] text-cyanEnergy hover:text-iceBlue uppercase transition-colors">
-        [ RETURN TO TOP ↑ ]
-      </a>
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/santhana-kevin-p-18623532b/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn Profile"
+          title="LinkedIn"
+          class="footer-social-link w-11 h-11 flex items-center justify-center bg-bgSecondary border border-borderMuted text-iceBlue hover:text-cyanEnergy hover:border-cyanEnergy transition-all duration-200"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/_stark.__.47/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram Profile"
+          title="Instagram"
+          class="footer-social-link w-11 h-11 flex items-center justify-center bg-bgSecondary border border-borderMuted text-iceBlue hover:text-cyanEnergy hover:border-cyanEnergy transition-all duration-200"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- LeetCode -->
+        <a
+          href="https://leetcode.com/u/Kevin_04/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LeetCode Profile"
+          title="LeetCode"
+          class="footer-social-link w-11 h-11 flex items-center justify-center bg-bgSecondary border border-borderMuted text-iceBlue hover:text-cyanEnergy hover:border-cyanEnergy transition-all duration-200"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
+          </svg>
+        </a>
+
+        <!-- HackerRank -->
+        <a
+          href="https://www.hackerrank.com/profile/kevin0412it"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="HackerRank Profile"
+          title="HackerRank"
+          class="footer-social-link w-11 h-11 flex items-center justify-center bg-bgSecondary border border-borderMuted text-iceBlue hover:text-cyanEnergy hover:border-cyanEnergy transition-all duration-200"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.885-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V6.908h.701c.141 0 .254-.115.254-.258 0-.094-.049-.176-.123-.221L9.223 4.92c-.049-.063-.141-.109-.226-.109-.084 0-.16.045-.207.107L7.11 6.43c-.072.045-.12.126-.12.218 0 .143.113.258.255.258h.704l.008 10.035c0 .145.111.258.254.258h1.492c.142 0 .259-.115.259-.256v-4.004h4.073v4.152h-.699c-.143 0-.256.115-.256.258 0 .092.048.174.119.219l1.579 1.51c.044.061.141.109.225.109.085 0 .159-.045.208-.109l1.679-1.51c.072-.045.12-.127.12-.219 0-.143-.115-.258-.255-.258h-.704l-.007-10.034c0-.145-.114-.26-.255-.26h-1.494v.002z"/>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Footer Copyright & Attribution Section -->
+      <div class="text-center space-y-2 pt-1 font-sans text-xs sm:text-sm tracking-[0.08em] text-textSecondary">
+        <p class="text-iceBlue">
+          © 2026 SANTHANA KEVIN P. // ALL RIGHTS RESERVED //
+        </p>
+        <p>
+          Portfolio designed and crafted by
+          <a
+            href="https://sivakumars-portfolio.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-cyanEnergy hover:text-iceBlue underline decoration-cyanEnergy/70 underline-offset-4 transition-colors"
+          >SIVA KUMAR R.</a>
+        </p>
+      </div>
+
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MISSION DOSSIER MODAL (NO ALERT() USED)                               -->
+  <!-- TOAST NOTIFICATION (REPLACES ALERT())                                 -->
   <!-- ===================================================================== -->
-  <div id="mission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bgOverlay/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="reticle-box bg-bgSecondary border border-cyanEnergy max-w-xl w-full p-6 sm:p-8 shadow-[0_0_50px_rgba(65,105,225,0.35)] relative">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-borderMuted">
-        <span id="modal-code" class="font-mono text-[10px] tracking-[0.2em] text-cyanEnergy uppercase">PROJECT DOSSIER</span>
-        <button type="button" onclick="closeMissionModal()" aria-label="Close Dossier" class="font-mono text-xs text-textSecondary hover:text-iceBlue px-2 py-1 border border-borderMuted">
-          [ ESC ]
-        </button>
-      </div>
-      <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-textPrimary uppercase tracking-wide">
-        PROJECT TITLE
-      </h3>
-      <p id="modal-desc" class="body-copy text-textSecondary mt-4">
-        Project overview details.
-      </p>
-      <div class="mt-6 pt-4 border-t border-borderMuted flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span class="block font-mono text-[10px] tracking-[0.18em] text-textMuted uppercase mb-2.5">TECHNOLOGY STACK</span>
-          <div id="modal-tags" class="flex flex-wrap gap-2 font-mono text-[11px] text-iceBlue"></div>
-        </div>
-        <a id="modal-github-link" href="https://github.com/Kevin-Stark47" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-gojoBlue hover:bg-electricBlue border border-electricBlue font-mono text-xs tracking-[0.14em] uppercase text-textPrimary transition-colors">
-          <span>[ GITHUB REPOSITORY ]</span>
-          <span>↗</span>
-        </a>
-      </div>
+  <div id="tactical-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-bgSecondary border border-cyanEnergy px-5 py-3.5 shadow-[0_0_25px_rgba(139,233,255,0.25)] flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-cyanEnergy"></span>
+      <span id="toast-message" class="font-mono text-xs tracking-[0.12em] text-iceBlue uppercase">EMAIL COPIED</span>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION (REPLACES ALERT())                                 -->
-  <!-- ===================================================================== -->
-<!-- ... existing code ... -->
-    // 5. Mission Briefing Modal Controls
-    const missionModal = document.getElementById('mission-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalCode = document.getElementById('modal-code');
-    const modalDesc = document.getElementById('modal-desc');
-    const modalTags = document.getElementById('modal-tags');
-    const modalGithubLink = document.getElementById('modal-github-link');
-
-    function openMissionModal(title, code, desc, tags, githubUrl) {
-      modalTitle.textContent = title;
-      modalCode.textContent = code;
-      modalDesc.textContent = desc;
-      modalTags.innerHTML = tags.map(t => `<span class="px-2.5 py-1 bg-bgPrimary border border-borderMuted">${t}</span>`).join('');
-      if (modalGithubLink && githubUrl) {
-        modalGithubLink.href = githubUrl;
-      }
-      missionModal.classList.remove('hidden');
-      missionModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMissionModal() {
-<!-- ... existing code ... -->
-    // 7. Transmission Form Handler (Opens default email client to kevin0412it@gmail.com without false delivery claims)
-    const transmissionForm = document.getElementById('transmission-form');
-    if (transmissionForm) {
-      transmissionForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const email = document.getElementById('sender-email').value.trim();
-        const subject = document.getElementById('mission-subject').value.trim();
-        const message = document.getElementById('mission-message').value.trim();
-
-        const mailtoBody = `From: ${name} (${email})\n\n${message}`;
-        const mailtoHref = `mailto:kevin0412it@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
-
-        showToast('OPENING EMAIL CLIENT TO kevin0412it@gmail.com');
-        window.location.href = mailtoHref;
-      });
-    }
-  </script>
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
